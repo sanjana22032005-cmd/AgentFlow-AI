@@ -1,14 +1,23 @@
 
+# Environment variables and API keys
 .env
 .env.*
 !.env.example
 
+# Python cache
 __pycache__/
-*.pyc
+*.py[cod]
+
+# Virtual environments
 .venv/
 venv/
-.pytest_cache/
+env/
 
+# Local databases
 *.db
 *.db-shm
 *.db-wal
+
+# IDE files
+.vscode/
+.idea/
