@@ -3,6 +3,25 @@ from langchain_core.messages import BaseMessage, HumanMessage, AIMessage, ToolMe
 import streamlit as st
 import uuid 
 
+def extract_text_content(content) -> str:
+    """Normalize string or Gemini content-block list into plain text."""
+    if content is None:
+        return ""
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        parts = []
+        for block in content:
+            if isinstance(block, str):
+                parts.append(block)
+            elif isinstance(block, dict) and block.get("type") == "text":
+                text = block.get("text")
+                if text:
+                    parts.append(str(text))
+        return "".join(parts)
+    return str(content)
+
+
 # Generate a unique thread ID for each new conversation
 def generate_thread_id():
     return str(uuid.uuid4())
@@ -129,10 +148,14 @@ for thread_id in st.session_state["chat_threads"][::-1]:
                 continue
 
 
+            text_content = extract_text_content(message.content)
+            if not text_content:
+                continue
+
             # Convert the LangChain message into a dictionary
             temp_messages.append({
                 "role": role,
-                "content": message.content
+                "content": text_content
             })
 
 
@@ -153,7 +176,7 @@ for message in st.session_state["message_history"]:
     with st.chat_message(message["role"]):
 
         # Display the message content
-        st.text(message["content"])
+        st.markdown(message["content"])
 
 
 
@@ -173,7 +196,7 @@ if user_input:
 
     # Display the user's message in the chat interface
     with st.chat_message("user"):
-        st.text(user_input)
+        st.markdown(user_input)
 
 
     # Pass the current thread ID to LangGraph
@@ -192,7 +215,13 @@ if user_input:
     # Assistant streaming block
     with st.chat_message("assistant"):
         # Use a mutable holder so the generator can set/modify it
-        status_holder = {"box": None}
+        status_holder = {"box": None, "tools": []}
+
+        def _update_tool_status(label: str, state: str = "running"):
+            if status_holder["box"] is None:
+                status_holder["box"] = st.status(label, state=state, expanded=True)
+            else:
+                status_holder["box"].update(label=label, state=state, expanded=True)
 
         def ai_only_stream():
             for message_chunk, metadata in chatbot.stream(
@@ -200,35 +229,58 @@ if user_input:
                 config=CONFIG,
                 stream_mode="messages",
             ):
-                # Lazily create & update the SAME status container when any tool runs
-                if isinstance(message_chunk, ToolMessage):
-                    tool_name = getattr(message_chunk, "name", "tool")
-                    if status_holder["box"] is None:
-                        status_holder["box"] = st.status(
-                            f"🔧 Using `{tool_name}` …", expanded=True
-                        )
-                    else:
-                        status_holder["box"].update(
-                            label=f"🔧 Using `{tool_name}` …",
-                            state="running",
-                            expanded=True,
-                        )
-
-                # Stream ONLY assistant tokens
+                # Detect tool invocation as soon as AIMessage emits tool_calls / tool_call_chunks
                 if isinstance(message_chunk, AIMessage):
-                    yield message_chunk.content
+                    started_tools = []
+                    for tc in (getattr(message_chunk, "tool_calls", None) or []):
+                        name = tc.get("name") if isinstance(tc, dict) else getattr(tc, "name", None)
+                        if name:
+                            started_tools.append(name)
+                    for tcc in (getattr(message_chunk, "tool_call_chunks", None) or []):
+                        name = tcc.get("name") if isinstance(tcc, dict) else getattr(tcc, "name", None)
+                        if name:
+                            started_tools.append(name)
 
-        ai_message = st.write_stream(ai_only_stream())
+                    for tool_name in started_tools:
+                        if tool_name not in status_holder["tools"]:
+                            status_holder["tools"].append(tool_name)
+                        _update_tool_status(f"🔧 Running `{tool_name}` …", state="running")
 
-        # Finalize only if a tool was actually used
-        if status_holder["box"] is not None:
+                    text_chunk = extract_text_content(message_chunk.content)
+                    if text_chunk:
+                        yield text_chunk
+
+                # Update status when tool execution completes and returns ToolMessage
+                elif isinstance(message_chunk, ToolMessage):
+                    tool_name = getattr(message_chunk, "name", "tool") or "tool"
+                    if tool_name not in status_holder["tools"]:
+                        status_holder["tools"].append(tool_name)
+                    _update_tool_status(f"🔧 Completed `{tool_name}` …", state="running")
+
+        ai_message = ""
+        stream_failed = False
+        try:
+            ai_message = st.write_stream(ai_only_stream())
+        except Exception as error:
+            stream_failed = True
+            if status_holder["box"] is not None:
+                status_holder["box"].update(
+                    label="❌ Tool/response error", state="error", expanded=False
+                )
+            st.error(f"Response generation failed: {error}")
+
+        # Finalize only if a tool was actually used and streaming succeeded
+        if status_holder["box"] is not None and not stream_failed:
+            used_list = ", ".join(f"`{t}`" for t in status_holder["tools"])
+            done_label = f"✅ Finished {used_list}" if used_list else "✅ Tool finished"
             status_holder["box"].update(
-                label="✅ Tool finished", state="complete", expanded=False
+                label=done_label, state="complete", expanded=False
             )
 
 
     # Save the complete assistant response in Streamlit session state
-    st.session_state["message_history"].append({
-        "role": "assistant",
-        "content": ai_message
-    })
+    if ai_message:
+        st.session_state["message_history"].append({
+            "role": "assistant",
+            "content": ai_message
+        })

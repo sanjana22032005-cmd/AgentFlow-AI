@@ -19,6 +19,25 @@ import tempfile
 import os
 
 
+def extract_text_content(content) -> str:
+    """Normalize string or Gemini content-block list into plain text."""
+    if content is None:
+        return ""
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        parts = []
+        for block in content:
+            if isinstance(block, str):
+                parts.append(block)
+            elif isinstance(block, dict) and block.get("type") == "text":
+                text = block.get("text")
+                if text:
+                    parts.append(str(text))
+        return "".join(parts)
+    return str(content)
+
+
 # Generate a unique thread ID for each new conversation
 def generate_thread_id():
     return str(uuid.uuid4())
@@ -247,9 +266,9 @@ def resume_hitl_execution(decision):
                         message_chunk,
                         AIMessage
                     ):
-
-                        if message_chunk.content:
-                            yield message_chunk.content
+                        text_chunk = extract_text_content(message_chunk.content)
+                        if text_chunk:
+                            yield text_chunk
 
             # Display the streamed final answer
             resumed_ai_message = st.write_stream(
@@ -403,10 +422,14 @@ for thread_id in st.session_state["chat_threads"][::-1]:
             else:
                 continue
 
+            text_content = extract_text_content(message.content)
+            if not text_content:
+                continue
+
             # Convert the LangChain message into a dictionary
             temp_messages.append({
                 "role": role,
-                "content": message.content
+                "content": text_content
             })
 
         # Replace the current UI history with the selected conversation
@@ -432,7 +455,7 @@ for message in st.session_state["message_history"]:
     with st.chat_message(message["role"]):
 
         # Display the message content
-        st.text(message["content"])
+        st.markdown(message["content"])
 
 
 # ========================= HITL approval interface =========================
@@ -545,15 +568,22 @@ if submission:
                 f"Processing {uploaded_pdf.name}..."
             ):
 
-                ingest_rag_document(
-                    temporary_file_path
+                ingest_result = ingest_rag_document(
+                    temporary_file_path,
+                    source_name=uploaded_pdf.name
                 )
 
             # Display PDF processing confirmation
-            st.toast(
-                f"{uploaded_pdf.name} processed successfully.",
-                icon="✅"
-            )
+            if isinstance(ingest_result, dict) and ingest_result.get("status") == "duplicate":
+                st.toast(
+                    f"{uploaded_pdf.name} is already indexed (skipped duplicate).",
+                    icon="ℹ️"
+                )
+            else:
+                st.toast(
+                    f"{uploaded_pdf.name} processed successfully.",
+                    icon="✅"
+                )
 
         except Exception as error:
 
@@ -583,7 +613,7 @@ if user_input:
 
     # Display the user's message in the chat interface
     with st.chat_message("user"):
-        st.text(user_input)
+        st.markdown(user_input)
 
     # Pass the current thread ID to LangGraph
     # LangGraph uses this ID to save and retrieve conversation memory
@@ -602,7 +632,8 @@ if user_input:
 
         # Use a mutable holder so the generator can set/modify it
         status_holder = {
-            "box": None
+            "box": None,
+            "tools": [],
         }
 
         def ai_only_stream():
@@ -617,8 +648,43 @@ if user_input:
                 stream_mode="messages",
             ):
 
-                # Lazily create & update the SAME status container
-                # when any tool runs
+                if isinstance(
+                    message_chunk,
+                    AIMessage
+                ):
+                    tool_calls = (
+                        getattr(message_chunk, "tool_calls", None)
+                        or getattr(message_chunk, "tool_call_chunks", None)
+                        or []
+                    )
+                    for tc in tool_calls:
+                        tc_name = (
+                            tc.get("name")
+                            if isinstance(tc, dict)
+                            else getattr(tc, "name", None)
+                        )
+                        if tc_name:
+                            if tc_name not in status_holder["tools"]:
+                                status_holder["tools"].append(tc_name)
+                            if status_holder["box"] is None:
+                                status_holder["box"] = st.status(
+                                    f"🔧 Running `{tc_name}` …",
+                                    state="running",
+                                    expanded=True,
+                                )
+                            else:
+                                status_holder["box"].update(
+                                    label=f"🔧 Running `{tc_name}` …",
+                                    state="running",
+                                    expanded=True,
+                                )
+
+                    # Stream ONLY assistant text tokens
+                    text_chunk = extract_text_content(message_chunk.content)
+                    if text_chunk:
+                        yield text_chunk
+
+                # Update status container when any tool finishes
                 if isinstance(
                     message_chunk,
                     ToolMessage
@@ -629,28 +695,24 @@ if user_input:
                         "name",
                         "tool"
                     )
+                    if tool_name and tool_name not in status_holder["tools"]:
+                        status_holder["tools"].append(tool_name)
 
                     if status_holder["box"] is None:
 
                         status_holder["box"] = st.status(
-                            f"🔧 Using `{tool_name}` …",
-                            expanded=True
+                            f"🔧 Completed `{tool_name}` …",
+                            state="running",
+                            expanded=True,
                         )
 
                     else:
 
                         status_holder["box"].update(
-                            label=f"🔧 Using `{tool_name}` …",
+                            label=f"🔧 Completed `{tool_name}` …",
                             state="running",
                             expanded=True,
                         )
-
-                # Stream ONLY assistant tokens
-                if isinstance(
-                    message_chunk,
-                    AIMessage
-                ):
-                    yield message_chunk.content
 
             # ========================= HITL ADDED =========================
 
@@ -678,15 +740,33 @@ if user_input:
 
             # =============================================================
 
-        ai_message = st.write_stream(
-            ai_only_stream()
-        )
+        ai_message = ""
+        stream_failed = False
+        try:
+            ai_message = st.write_stream(
+                ai_only_stream()
+            )
+        except Exception as error:
+            stream_failed = True
+            st.error(
+                f"Response generation failed: {error}"
+            )
 
         # Finalize only if a tool was actually used
         if status_holder["box"] is not None:
+            tool_summary = ", ".join(
+                f"`{name}`" for name in status_holder["tools"]
+            )
+
+            if stream_failed:
+                status_holder["box"].update(
+                    label="❌ Tool or response error",
+                    state="error",
+                    expanded=True,
+                )
 
             # Check whether execution is waiting for approval
-            if get_pending_interrupt(
+            elif get_pending_interrupt(
                 st.session_state["thread_id"]
             ) is not None:
 
@@ -699,16 +779,17 @@ if user_input:
             else:
 
                 status_holder["box"].update(
-                    label="✅ Tool finished",
+                    label=f"✅ Finished {tool_summary}" if tool_summary else "✅ Tool finished",
                     state="complete",
                     expanded=False
                 )
 
     # Save the complete assistant response in Streamlit session state
-    st.session_state["message_history"].append({
-        "role": "assistant",
-        "content": ai_message
-    })
+    if ai_message:
+        st.session_state["message_history"].append({
+            "role": "assistant",
+            "content": ai_message
+        })
 
     # ========================= HITL ADDED =========================
 

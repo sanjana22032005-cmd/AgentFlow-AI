@@ -1,7 +1,7 @@
+import os
 from langgraph.graph import StateGraph, START, END
 from typing import TypedDict, Annotated
 from langchain_core.messages import BaseMessage, HumanMessage
-from langchain_openai import ChatOpenAI
 from langchain_google_genai import ChatGoogleGenerativeAI
 from dotenv import load_dotenv
 from langgraph.checkpoint.sqlite import SqliteSaver
@@ -11,13 +11,8 @@ import sqlite3
 
 load_dotenv()
 
-## If you have openAI API key and want to use OpenAI models, uncomment the line below and comment the Gemini LLM initialization
-
-# llm = ChatOpenAI()
-
-## if you want to use Gemini LLM 
 llm = ChatGoogleGenerativeAI(
-    model="gemini-2.5-flash",
+    model=os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
     temperature=0.7
 )
 

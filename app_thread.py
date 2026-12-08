@@ -3,6 +3,25 @@ from langchain_core.messages import BaseMessage, HumanMessage, AIMessage
 import streamlit as st
 import uuid 
 
+def extract_text_content(content) -> str:
+    """Normalize string or Gemini content-block list into plain text."""
+    if content is None:
+        return ""
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        parts = []
+        for block in content:
+            if isinstance(block, str):
+                parts.append(block)
+            elif isinstance(block, dict) and block.get("type") == "text":
+                text = block.get("text")
+                if text:
+                    parts.append(str(text))
+        return "".join(parts)
+    return str(content)
+
+
 # Generate a unique thread ID for each new conversation
 def generate_thread_id():
     return str(uuid.uuid4())
@@ -129,10 +148,14 @@ for thread_id in st.session_state["chat_threads"][::-1]:
                 continue
 
 
+            text_content = extract_text_content(message.content)
+            if not text_content:
+                continue
+
             # Convert the LangChain message into a dictionary
             temp_messages.append({
                 "role": role,
-                "content": message.content
+                "content": text_content
             })
 
 
@@ -153,7 +176,7 @@ for message in st.session_state["message_history"]:
     with st.chat_message(message["role"]):
 
         # Display the message content
-        st.text(message["content"])
+        st.markdown(message["content"])
 
 
 
@@ -173,7 +196,7 @@ if user_input:
 
     # Display the user's message in the chat interface
     with st.chat_message("user"):
-        st.text(user_input)
+        st.markdown(user_input)
 
 
     # Pass the current thread ID to LangGraph
@@ -189,35 +212,40 @@ if user_input:
     with st.chat_message("assistant"):
 
         # Stream the assistant response token by token
-        ai_message = st.write_stream(
+        ai_message = ""
+        try:
+            ai_message = st.write_stream(
 
-            # Return only the content of AI message chunks
-            message_chunk.content
+                # Return only the text content of AI message chunks
+                extract_text_content(message_chunk.content)
 
-            # Stream messages from the LangGraph chatbot
-            for message_chunk, metadata in chatbot.stream(
-                {
-                    # Send the latest user message to the chatbot
-                    "messages": [
-                        HumanMessage(content=user_input)
-                    ]
-                },
+                # Stream messages from the LangGraph chatbot
+                for message_chunk, metadata in chatbot.stream(
+                    {
+                        # Send the latest user message to the chatbot
+                        "messages": [
+                            HumanMessage(content=user_input)
+                        ]
+                    },
 
-                # Use the current conversation thread
-                config=CONFIG,
+                    # Use the current conversation thread
+                    config=CONFIG,
 
-                # Stream individual message chunks
-                stream_mode="messages"
+                    # Stream individual message chunks
+                    stream_mode="messages"
+                )
+
+                # Display only AI messages with non-empty text
+                if isinstance(message_chunk, AIMessage)
+                and extract_text_content(message_chunk.content)
             )
-
-            # Display only AI messages
-            # This prevents tool and user messages from appearing
-            if isinstance(message_chunk, AIMessage)
-        )
+        except Exception as error:
+            st.error(f"Response generation failed: {error}")
 
 
     # Save the complete assistant response in Streamlit session state
-    st.session_state["message_history"].append({
-        "role": "assistant",
-        "content": ai_message
-    })
+    if ai_message:
+        st.session_state["message_history"].append({
+            "role": "assistant",
+            "content": ai_message
+        })

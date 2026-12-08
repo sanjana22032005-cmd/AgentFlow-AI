@@ -1,5 +1,4 @@
 langgraph==1.2.0
-langchain-openai==1.2.1
 python-dotenv==1.2.2
 pydantic==2.10.4
 streamlit==1.58.0
@@ -7,6 +6,7 @@ langgraph-checkpoint-sqlite==3.1.0
 langchain-google-genai==4.2.4
 langchain-tavily==0.2.18
 tavily-python==0.7.26
+requests==2.34.2
 langchain-community==0.4.2
 faiss-cpu==1.14.3
 pypdf==6.13.2

@@ -1,7 +1,8 @@
+import os
 from langgraph.graph import StateGraph, START, END
 from typing import TypedDict, Annotated
 from langchain_core.messages import BaseMessage, HumanMessage
-from langchain_openai import ChatOpenAI
+from langchain_google_genai import ChatGoogleGenerativeAI
 from dotenv import load_dotenv
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph.message import add_messages
@@ -9,7 +10,10 @@ from langgraph.graph.message import add_messages
 
 load_dotenv()
 
-llm = ChatOpenAI()
+llm = ChatGoogleGenerativeAI(
+    model=os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
+    temperature=0.7
+)
 
 
 class ChatState(TypedDict):
