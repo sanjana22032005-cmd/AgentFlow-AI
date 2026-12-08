@@ -1,0 +1,400 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, sans-serif">
+  <defs>
+    <!-- Subtle dot grid background -->
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#CBD5E1" opacity="0.55"/>
+    </pattern>
+
+    <!-- Soft shadows -->
+    <filter id="cardShadow" x="-6%" y="-6%" width="112%" height="116%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <filter id="pillShadow" x="-12%" y="-18%" width="124%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+
+    <!-- Arrowheads -->
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrowViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#6366F1"/>
+    </marker>
+
+    <linearGradient id="geminiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#E0E7FF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Base Canvas -->
+  <rect x="0" y="0" width="1920" height="1080" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="1920" height="1080" fill="url(#dotGrid)"/>
+
+  <!-- Outer Render Cloud Deployment Boundary -->
+  <rect x="16" y="18" width="1888" height="1044" rx="20" fill="#FFFFFF" fill-opacity="0.76" stroke="#94A3B8" stroke-width="2" stroke-dasharray="10 6"/>
+
+  <!-- Top Header Bar -->
+  <g>
+    <rect x="44" y="36" width="10" height="58" rx="5" fill="#2563EB"/>
+    <text x="68" y="62" font-size="30" font-weight="800" fill="#0F172A" letter-spacing="-0.5">AgentFlow AI — System Architecture</text>
+    <text x="68" y="90" font-size="15.5" font-weight="500" fill="#475569">Stateful Multi-Turn Agentic Chatbot  |  LangGraph  •  Google Gemini  •  Tool Calling  •  FAISS RAG  •  SQLite Persistence  •  HITL</text>
+
+    <!-- Render Cloud Deployment Badge (Top-Right) -->
+    <g filter="url(#cardShadow)">
+      <rect x="1376" y="36" width="504" height="58" rx="12" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.8"/>
+      <circle cx="1408" cy="65" r="14" fill="#0284C7"/>
+      <!-- Upward cloud/deploy arrow icon -->
+      <path d="M1408 57 L1414 64 L1410.5 64 L1410.5 73 L1405.5 73 L1405.5 64 L1402 64 Z" fill="#FFFFFF"/>
+      <text x="1434" y="60" font-size="14" font-weight="700" fill="#0369A1">RENDER CLOUD DEPLOYMENT</text>
+      <text x="1434" y="80" font-size="12.5" font-weight="600" fill="#0F172A">Web Service: streamlit run app_hitl.py  •  Python 3.11  •  .env Secrets</text>
+    </g>
+  </g>
+
+  <!-- ==================== LAYER 1: PRESENTATION LAYER (LEFT) ==================== -->
+  <g>
+    <rect x="78" y="116" width="322" height="466" rx="16" fill="#F0FDFA" stroke="#14B8A6" stroke-width="1.8" filter="url(#cardShadow)"/>
+    <rect x="94" y="130" width="174" height="26" rx="6" fill="#0D9488"/>
+    <text x="181" y="147" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.6">PRESENTATION LAYER</text>
+
+    <text x="94" y="182" font-size="19" font-weight="700" fill="#0F172A">Streamlit UI</text>
+    <text x="216" y="182" font-size="13.5" font-weight="600" fill="#0F766E">(app_hitl.py)</text>
+
+    <!-- Subcard 1 -->
+    <rect x="94" y="200" width="290" height="72" rx="10" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.5"/>
+    <text x="110" y="225" font-size="14" font-weight="700" fill="#0F172A">Thread Sidebar &amp; Session</text>
+    <text x="110" y="246" font-size="12" fill="#475569">Select thread_id, start New Chat,</text>
+    <text x="110" y="262" font-size="12" fill="#475569">load persisted conversation state</text>
+
+    <!-- Subcard 2 -->
+    <rect x="94" y="284" width="290" height="78" rx="10" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.5"/>
+    <text x="110" y="309" font-size="14" font-weight="700" fill="#0F172A">Chat Input &amp; PDF Upload</text>
+    <text x="110" y="330" font-size="12" fill="#475569">st.chat_input(accept_file=True, ["pdf"])</text>
+    <text x="110" y="346" font-size="12" fill="#475569">Preserves filename &amp; page metadata</text>
+
+    <!-- Subcard 3 -->
+    <rect x="94" y="374" width="290" height="82" rx="10" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.5"/>
+    <text x="110" y="399" font-size="14" font-weight="700" fill="#0F172A">Streaming &amp; Status Cards</text>
+    <text x="110" y="420" font-size="12" fill="#475569">extract_text_content() normalizes</text>
+    <text x="110" y="436" font-size="12" fill="#475569">Gemini blocks -&gt; st.markdown + st.status</text>
+
+    <!-- Subcard 4 -->
+    <rect x="94" y="468" width="290" height="96" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8"/>
+    <text x="110" y="492" font-size="14" font-weight="700" fill="#92400E">HITL Approval Controls</text>
+    <text x="110" y="512" font-size="12" fill="#78350F">Prompted when graph pauses on interrupt()</text>
+    <rect x="110" y="524" width="122" height="28" rx="6" fill="#16A34A"/>
+    <text x="171" y="542" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Approve Purchase</text>
+    <rect x="244" y="524" width="122" height="28" rx="6" fill="#DC2626"/>
+    <text x="305" y="542" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Reject Purchase</text>
+  </g>
+
+  <!-- ==================== LAYER 2: LANGGRAPH ORCHESTRATION + GEMINI + HITL (CENTER) ==================== -->
+  <g>
+    <rect x="488" y="116" width="698" height="466" rx="16" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8" filter="url(#cardShadow)"/>
+    <rect x="506" y="130" width="268" height="26" rx="6" fill="#2563EB"/>
+    <text x="640" y="147" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.6">AGENT ORCHESTRATION &amp; LLM</text>
+    <text x="790" y="148" font-size="13.5" font-weight="700" fill="#1E3A8A">LangGraph StateGraph (agentic_chatbot_hitl_backend.py)</text>
+
+    <!-- Google Gemini Card -->
+    <g filter="url(#cardShadow)">
+      <rect x="506" y="174" width="320" height="108" rx="12" fill="url(#geminiGrad)" stroke="#4F46E5" stroke-width="2"/>
+      <rect x="522" y="186" width="144" height="22" rx="5" fill="#4F46E5"/>
+      <text x="594" y="201" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">GOOGLE GEMINI LLM</text>
+      <text x="522" y="230" font-size="16" font-weight="700" fill="#0F172A">ChatGoogleGenerativeAI</text>
+      <text x="522" y="251" font-size="12.5" font-weight="600" fill="#312E81">Model: gemini-3.5-flash-lite (GEMINI_MODEL)</text>
+      <text x="522" y="270" font-size="12" fill="#475569">llm.bind_tools(tools)  •  SystemMessage</text>
+    </g>
+
+    <!-- Response Output / END Card -->
+    <g filter="url(#cardShadow)">
+      <rect x="848" y="174" width="320" height="108" rx="12" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.6"/>
+      <rect x="864" y="186" width="144" height="22" rx="5" fill="#0284C7"/>
+      <text x="936" y="201" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">GRAPH OUTPUT / END</text>
+      <text x="864" y="230" font-size="15.5" font-weight="700" fill="#0F172A">Streaming Message Output</text>
+      <text x="864" y="251" font-size="12" fill="#475569">stream_mode="messages" emits AIMessage</text>
+      <text x="864" y="270" font-size="12" fill="#475569">&amp; ToolMessage chunks to Streamlit UI</text>
+    </g>
+
+    <!-- chat_node -->
+    <g filter="url(#cardShadow)">
+      <rect x="506" y="328" width="218" height="104" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+      <text x="524" y="354" font-size="16" font-weight="800" fill="#1E3A8A">chat_node</text>
+      <text x="524" y="376" font-size="12" fill="#475569">Prepends SystemMessage</text>
+      <text x="524" y="394" font-size="12" fill="#475569">&amp; invokes bound Gemini</text>
+      <text x="524" y="412" font-size="12" fill="#475569">on ChatState["messages"]</text>
+    </g>
+
+    <!-- tools_condition -->
+    <g filter="url(#cardShadow)">
+      <rect x="758" y="328" width="168" height="104" rx="12" fill="#F8FAFC" stroke="#2563EB" stroke-width="2"/>
+      <text x="774" y="354" font-size="15" font-weight="800" fill="#1E3A8A">tools_condition</text>
+      <text x="774" y="376" font-size="12" fill="#475569">Routes AIMessage</text>
+      <text x="774" y="394" font-size="12" fill="#475569">based on tool_calls</text>
+      <text x="774" y="414" font-size="11.5" font-weight="700" fill="#2563EB">tools  |  END</text>
+    </g>
+
+    <!-- ToolNode -->
+    <g filter="url(#cardShadow)">
+      <rect x="734" y="474" width="200" height="90" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
+      <text x="752" y="500" font-size="15.5" font-weight="800" fill="#5B21B6">ToolNode(tools)</text>
+      <text x="752" y="521" font-size="12" fill="#4C1D95">Executes tool call(s) &amp;</text>
+      <text x="752" y="540" font-size="12" fill="#4C1D95">returns ToolMessage</text>
+    </g>
+
+    <!-- HITL Approval Workflow Box -->
+    <g filter="url(#cardShadow)">
+      <rect x="956" y="314" width="212" height="250" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+      <rect x="970" y="328" width="184" height="24" rx="6" fill="#D97706"/>
+      <text x="1062" y="344" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">HITL APPROVAL WORKFLOW</text>
+
+      <text x="970" y="376" font-size="14" font-weight="700" fill="#92400E">purchase_stock Gate</text>
+      <text x="970" y="396" font-size="12" fill="#78350F">1. Calls langgraph.types</text>
+      <text x="984" y="413" font-size="12" font-weight="700" fill="#92400E">interrupt(payload)</text>
+      <text x="970" y="436" font-size="12" fill="#78350F">2. Pauses graph &amp; saves</text>
+      <text x="984" y="453" font-size="12" fill="#78350F">pending checkpoint</text>
+      <text x="970" y="476" font-size="12" fill="#78350F">3. Resumes on UI choice:</text>
+      <text x="984" y="493" font-size="12" font-weight="700" fill="#92400E">Command(resume=...)</text>
+      <text x="970" y="518" font-size="11.5" font-weight="600" fill="#B45309">• "yes" -&gt; complete order</text>
+      <text x="970" y="536" font-size="11.5" font-weight="600" fill="#B45309">• "no"  -&gt; cancel order</text>
+    </g>
+
+    <!-- Internal Orchestration Arrows -->
+    <path d="M585 328 L585 290" fill="none" stroke="#4F46E5" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+    <path d="M665 282 L665 320" fill="none" stroke="#4F46E5" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+    <rect x="518" y="294" width="60" height="20" rx="5" fill="#FFFFFF" stroke="#C7D2FE"/>
+    <text x="548" y="308" font-size="10.5" font-weight="700" fill="#3730A3" text-anchor="middle">prompt</text>
+    <rect x="672" y="294" width="76" height="20" rx="5" fill="#FFFFFF" stroke="#C7D2FE"/>
+    <text x="710" y="308" font-size="10.5" font-weight="700" fill="#3730A3" text-anchor="middle">AIMessage</text>
+
+    <!-- chat_node -> tools_condition -->
+    <path d="M724 380 L750 380" fill="none" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+
+    <!-- tools_condition -> END -->
+    <path d="M858 328 L858 290" fill="none" stroke="#0284C7" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+    <rect x="866" y="294" width="72" height="20" rx="5" fill="#FFFFFF" stroke="#BAE6FD"/>
+    <text x="902" y="308" font-size="10.5" font-weight="700" fill="#0369A1" text-anchor="middle">END (text)</text>
+
+    <!-- tools_condition -> ToolNode -->
+    <path d="M842 432 L842 466" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#arrowViolet)"/>
+    <rect x="850" y="441" width="70" height="20" rx="5" fill="#FFFFFF" stroke="#DDD6FE"/>
+    <text x="885" y="455" font-size="10.5" font-weight="700" fill="#6D28D9" text-anchor="middle">tool_calls</text>
+
+    <!-- ToolNode -> chat_node loop -->
+    <path d="M734 520 L614 520 L614 440" fill="none" stroke="#7C3AED" stroke-width="2.2" marker-end="url(#arrowViolet)"/>
+    <rect x="622" y="508" width="90" height="22" rx="5" fill="#FFFFFF" stroke="#DDD6FE"/>
+    <text x="667" y="523" font-size="11" font-weight="700" fill="#5B21B6" text-anchor="middle">ToolMessage</text>
+
+    <!-- ToolNode -> HITL -->
+    <path d="M934 502 L948 502" fill="none" stroke="#D97706" stroke-width="2.2" marker-end="url(#arrowAmber)"/>
+  </g>
+
+  <!-- ==================== LAYER 3: TOOL CALLING & EXTERNAL APIS (RIGHT) ==================== -->
+  <g>
+    <rect x="1296" y="116" width="584" height="722" rx="16" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.8" filter="url(#cardShadow)"/>
+    <rect x="1316" y="130" width="276" height="26" rx="6" fill="#7C3AED"/>
+    <text x="1454" y="147" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.6">TOOL CALLING &amp; EXTERNAL APIS</text>
+
+    <!-- Tool 1: AST Calculator -->
+    <g filter="url(#cardShadow)">
+      <rect x="1318" y="176" width="540" height="106" rx="12" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.6"/>
+      <rect x="1334" y="190" width="102" height="22" rx="5" fill="#5B21B6"/>
+      <text x="1385" y="205" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">LOCAL TOOL</text>
+      <text x="1448" y="206" font-size="16" font-weight="700" fill="#0F172A">Safe AST Calculator (calculator)</text>
+      <text x="1334" y="234" font-size="12.5" fill="#475569">Parses expressions via ast.parse + _eval_ast_node</text>
+      <text x="1334" y="254" font-size="12.5" fill="#475569">Supports +, -, *, /, **, sqrt, abs, round, min, max, sum; rejects unsafe syntax</text>
+    </g>
+
+    <!-- Tool 2: Tavily Search -->
+    <g filter="url(#cardShadow)">
+      <rect x="1318" y="300" width="540" height="114" rx="12" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.6"/>
+      <rect x="1334" y="314" width="128" height="22" rx="5" fill="#7C3AED"/>
+      <text x="1398" y="329" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">EXTERNAL WEB API</text>
+      <text x="1474" y="330" font-size="16" font-weight="700" fill="#0F172A">Tavily Search (search_tool)</text>
+      <text x="1334" y="358" font-size="12.5" fill="#475569">Official TavilySearch via langchain-tavily (TAVILY_API_KEY)</text>
+      <text x="1334" y="378" font-size="12.5" fill="#475569">Default search_depth="basic" (configurable via TAVILY_SEARCH_DEPTH),</text>
+      <text x="1334" y="396" font-size="12.5" fill="#475569">max_results=5, topic="general"</text>
+    </g>
+
+    <!-- Tool 3: OpenWeather -->
+    <g filter="url(#cardShadow)">
+      <rect x="1318" y="432" width="540" height="114" rx="12" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.6"/>
+      <rect x="1334" y="446" width="132" height="22" rx="5" fill="#7C3AED"/>
+      <text x="1400" y="461" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">EXTERNAL WEATHER</text>
+      <text x="1478" y="462" font-size="16" font-weight="700" fill="#0F172A">OpenWeather (get_current_weather)</text>
+      <text x="1334" y="490" font-size="12.5" fill="#475569">2-step lookup via OPENWEATHER_API_KEY:</text>
+      <text x="1334" y="510" font-size="12.5" fill="#475569">1) /geo/1.0/direct geocoding  -&gt;  2) /data/2.5/weather (metric °C, wind, humidity)</text>
+    </g>
+
+    <!-- Tool 4: Alpha Vantage -->
+    <g filter="url(#cardShadow)">
+      <rect x="1318" y="564" width="540" height="114" rx="12" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.6"/>
+      <rect x="1334" y="578" width="132" height="22" rx="5" fill="#7C3AED"/>
+      <text x="1400" y="593" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">EXTERNAL FINANCE</text>
+      <text x="1478" y="594" font-size="16" font-weight="700" fill="#0F172A">Alpha Vantage (get_stock_price)</text>
+      <text x="1334" y="622" font-size="12.5" fill="#475569">Queries Alpha Vantage GLOBAL_QUOTE via ALPHA_VANTAGE_API_KEY</text>
+      <text x="1334" y="642" font-size="12.5" fill="#475569">Returns symbol, price, previous_close, change, change_percent, trading_day</text>
+    </g>
+
+    <!-- Tool 5: RAG Tool -->
+    <g filter="url(#cardShadow)">
+      <rect x="1318" y="696" width="540" height="120" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+      <rect x="1334" y="710" width="128" height="22" rx="5" fill="#059669"/>
+      <text x="1398" y="725" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">RETRIEVAL TOOL</text>
+      <text x="1474" y="726" font-size="16" font-weight="700" fill="#064E3B">FAISS Knowledge Tool (rag_tool)</text>
+      <text x="1334" y="754" font-size="12.5" fill="#065F46">Similarity search (k=4) across indexed PDF chunks with L2 distance</text>
+      <text x="1334" y="774" font-size="12.5" fill="#065F46">threshold gate (MAX_L2_DISTANCE &lt;= 0.85) + source &amp; page citations</text>
+    </g>
+  </g>
+
+  <!-- ==================== LAYER 4: RAG PIPELINE (BOTTOM-MIDDLE) ==================== -->
+  <g>
+    <rect x="78" y="626" width="1084" height="212" rx="16" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8" filter="url(#cardShadow)"/>
+    <rect x="96" y="640" width="256" height="26" rx="6" fill="#059669"/>
+    <text x="224" y="657" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.6">RAG DOCUMENT INGESTION PIPELINE</text>
+
+    <!-- Step 1 -->
+    <g filter="url(#cardShadow)">
+      <rect x="96" y="682" width="296" height="134" rx="12" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.6"/>
+      <text x="114" y="708" font-size="15.5" font-weight="700" fill="#064E3B">1. PDF Processing &amp; Dedup</text>
+      <text x="114" y="732" font-size="12.5" fill="#374151">• PyPDFLoader extracts PDF pages</text>
+      <text x="114" y="752" font-size="12.5" fill="#374151">• RecursiveCharacterTextSplitter</text>
+      <text x="126" y="770" font-size="12" fill="#4B5563">(chunk_size=1000, overlap=200)</text>
+      <text x="114" y="792" font-size="12.5" fill="#374151">• SHA-256 hash skips duplicates</text>
+    </g>
+
+    <!-- Step 2 -->
+    <g filter="url(#cardShadow)">
+      <rect x="440" y="682" width="284" height="134" rx="12" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.6"/>
+      <text x="458" y="708" font-size="15.5" font-weight="700" fill="#064E3B">2. Gemini Embeddings</text>
+      <text x="458" y="732" font-size="12.5" fill="#374151">• GoogleGenerativeAIEmbeddings</text>
+      <text x="458" y="752" font-size="12.5" font-weight="600" fill="#047857">• Model: gemini-embedding-001</text>
+      <text x="458" y="772" font-size="12.5" fill="#374151">• Generates 3072-dim vectors</text>
+      <text x="458" y="792" font-size="12.5" fill="#374151">• Keeps filename &amp; page meta</text>
+    </g>
+
+    <!-- Step 3 -->
+    <g filter="url(#cardShadow)">
+      <rect x="826" y="682" width="316" height="134" rx="12" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+      <text x="844" y="708" font-size="15.5" font-weight="700" fill="#064E3B">3. FAISS Vector Store (faiss_db/)</text>
+      <text x="844" y="732" font-size="12.5" fill="#374151">• Local persistent IndexFlatL2 store</text>
+      <text x="844" y="752" font-size="12.5" fill="#374151">• Incremental multi-PDF append</text>
+      <text x="844" y="772" font-size="12.5" fill="#374151">• 3072-dim dimension check guard</text>
+      <text x="844" y="792" font-size="12.5" fill="#374151">• Reloads across app restarts</text>
+    </g>
+
+    <!-- RAG horizontal arrows -->
+    <path d="M392 749 L432 749" fill="none" stroke="#059669" stroke-width="2.4" marker-end="url(#arrowEmerald)"/>
+    <path d="M724 749 L818 749" fill="none" stroke="#059669" stroke-width="2.4" marker-end="url(#arrowEmerald)"/>
+    <rect x="392" y="721" width="46" height="20" rx="5" fill="#ECFDF5"/>
+    <text x="415" y="735" font-size="10.5" font-weight="700" fill="#047857" text-anchor="middle">chunks</text>
+    <rect x="728" y="721" width="54" height="20" rx="5" fill="#ECFDF5"/>
+    <text x="755" y="735" font-size="10.5" font-weight="700" fill="#047857" text-anchor="middle">vectors</text>
+  </g>
+
+  <!-- ==================== LAYER 5: PERSISTENCE & OBSERVABILITY (BOTTOM) ==================== -->
+  <g>
+    <!-- SQLite Persistence -->
+    <g filter="url(#cardShadow)">
+      <rect x="78" y="884" width="882" height="154" rx="16" fill="#F1F5F9" stroke="#475569" stroke-width="1.8"/>
+      <rect x="96" y="898" width="218" height="26" rx="6" fill="#334155"/>
+      <text x="205" y="915" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.6">PERSISTENT MEMORY LAYER</text>
+
+      <rect x="96" y="936" width="846" height="84" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="116" y="962" font-size="16" font-weight="700" fill="#0F172A">SQLite Checkpointer (SqliteSaver  •  chatbot.db)</text>
+      <text x="116" y="986" font-size="13" fill="#475569">Persists full graph state, multi-turn conversation messages, tool outputs, and paused HITL __interrupt__ payloads</text>
+      <text x="116" y="1006" font-size="13" fill="#475569">keyed by thread_id for multi-thread switching and fault-tolerant resume across sessions.</text>
+    </g>
+
+    <!-- LangSmith Monitoring -->
+    <g filter="url(#cardShadow)">
+      <rect x="990" y="884" width="890" height="154" rx="16" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.8"/>
+      <rect x="1008" y="898" width="244" height="26" rx="6" fill="#4F46E5"/>
+      <text x="1130" y="915" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.6">OBSERVABILITY &amp; MONITORING</text>
+
+      <rect x="1008" y="936" width="854" height="84" rx="10" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
+      <text x="1028" y="962" font-size="16" font-weight="700" fill="#1E1B4B">LangSmith Tracing (LANGSMITH_TRACING  •  run_name="chat_trace")</text>
+      <text x="1028" y="986" font-size="13" fill="#475569">Captures end-to-end LangGraph node execution, Gemini LLM calls, tool invocation latencies, RAG retrieval runs,</text>
+      <text x="1028" y="1006" font-size="13" fill="#475569">and thread_id trace metadata without blocking interactive streaming responses.</text>
+    </g>
+  </g>
+
+  <!-- ==================== CROSS-LAYER DIRECTIONAL ARROWS ==================== -->
+
+  <!-- 1. Streamlit UI -> chat_node (Prompt) in clean 88px gap x=400..488 -->
+  <path d="M384 358 L498 358" fill="none" stroke="#0D9488" stroke-width="2.6" marker-end="url(#arrowTeal)"/>
+  <g filter="url(#pillShadow)">
+    <rect x="399" y="330" width="86" height="22" rx="6" fill="#FFFFFF" stroke="#99F6E4"/>
+    <text x="442" y="345" font-size="11" font-weight="700" fill="#0F766E" text-anchor="middle">User Prompt</text>
+  </g>
+
+  <!-- 2. Output / Stream -> Streamlit UI -->
+  <path d="M848 228 L832 228 L832 158 L442 158 L442 414 L392 414" fill="none" stroke="#2563EB" stroke-width="2.4" marker-end="url(#arrowBlue)"/>
+  <g filter="url(#pillShadow)">
+    <rect x="396" y="218" width="90" height="22" rx="6" fill="#FFFFFF" stroke="#BFDBFE"/>
+    <text x="441" y="233" font-size="11" font-weight="700" fill="#1D4ED8" text-anchor="middle">Token Stream</text>
+  </g>
+
+  <!-- 3. LangGraph Orchestration <-> SQLite Memory (through unobstructed corridor x=804 between vectors pill 782 & FAISS 826, with clean jump arc at y=749!) -->
+  <path d="M804 584 L804 741 A 8 8 0 0 1 804 757 L804 876" fill="none" stroke="#475569" stroke-width="2.6" marker-end="url(#arrowSlate)" marker-start="url(#arrowSlate)"/>
+  <g filter="url(#pillShadow)">
+    <rect x="722" y="846" width="164" height="24" rx="6" fill="#F1F5F9" stroke="#64748B"/>
+    <text x="804" y="862" font-size="11" font-weight="700" fill="#1E293B" text-anchor="middle">Checkpoints (thread_id)</text>
+  </g>
+
+  <!-- 4. Streamlit HITL Controls <-> HITL Workflow (hops over x=804 cleanly via crisp jump arc!) -->
+  <path d="M238 564 L238 604 L796 604 A 8 8 0 0 1 812 604 L1062 604 L1062 572" fill="none" stroke="#D97706" stroke-width="2.6" marker-end="url(#arrowAmber)" marker-start="url(#arrowAmber)"/>
+  <g filter="url(#pillShadow)">
+    <rect x="336" y="592" width="336" height="24" rx="7" fill="#FFFBEB" stroke="#F59E0B"/>
+    <text x="504" y="608" font-size="11.5" font-weight="700" fill="#92400E" text-anchor="middle">interrupt() State  &lt;-&gt;  Command(resume="yes" | "no")</text>
+  </g>
+
+  <!-- 5. Streamlit PDF Upload -> RAG PDF Processing (along inside left lane x=44, well inside outer border x=16!) -->
+  <path d="M94 323 L44 323 L44 748 L88 748" fill="none" stroke="#059669" stroke-width="2.6" marker-end="url(#arrowEmerald)"/>
+  <g filter="url(#pillShadow)">
+    <rect x="20" y="534" width="54" height="36" rx="6" fill="#ECFDF5" stroke="#10B981"/>
+    <text x="47" y="549" font-size="10.5" font-weight="700" fill="#047857" text-anchor="middle">PDF</text>
+    <text x="47" y="563" font-size="10.5" font-weight="700" fill="#047857" text-anchor="middle">Upload</text>
+  </g>
+
+  <!-- 6. Orchestration -> LangSmith Monitoring (clean corridor x=1180, hops over y=756 cleanly!) -->
+  <path d="M1134 582 L1134 604 L1182 604 L1182 748 A 8 8 0 0 1 1182 764 L1182 876" fill="none" stroke="#6366F1" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arrowPurple)"/>
+  <path d="M1588 838 L1588 876" fill="none" stroke="#6366F1" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#arrowPurple)"/>
+  <g filter="url(#pillShadow)">
+    <rect x="1484" y="846" width="208" height="24" rx="6" fill="#EEF2FF" stroke="#6366F1"/>
+    <text x="1588" y="862" font-size="11" font-weight="700" fill="#4338CA" text-anchor="middle">Async Traces &amp; Latency Metrics</text>
+  </g>
+
+  <!-- 7. FAISS Vector Store <-> rag_tool (y=756 across x=1142..1310) -->
+  <path d="M1150 756 L1310 756" fill="none" stroke="#059669" stroke-width="2.6" marker-end="url(#arrowEmerald)" marker-start="url(#arrowEmerald)"/>
+  <g filter="url(#pillShadow)">
+    <rect x="1192" y="726" width="90" height="22" rx="6" fill="#ECFDF5" stroke="#10B981"/>
+    <text x="1237" y="741" font-size="10.5" font-weight="700" fill="#047857" text-anchor="middle">k=4 Chunks</text>
+  </g>
+
+  <!-- 8. ToolNode -> Tool Distribution Bus (x=1274, completely clear of LangSmith line x=1182 and k=4 Chunks pill!) -->
+  <path d="M834 564 L834 578 L1274 578 L1274 229 L1310 229" fill="none" stroke="#7C3AED" stroke-width="2.4" marker-end="url(#arrowViolet)"/>
+  <path d="M1274 357 L1310 357" fill="none" stroke="#7C3AED" stroke-width="2.4" marker-end="url(#arrowViolet)"/>
+  <path d="M1274 489 L1310 489" fill="none" stroke="#7C3AED" stroke-width="2.4" marker-end="url(#arrowViolet)"/>
+  <path d="M1274 621 L1310 621" fill="none" stroke="#7C3AED" stroke-width="2.4" marker-end="url(#arrowViolet)"/>
+  <path d="M1274 578 L1274 786 L1310 786" fill="none" stroke="#7C3AED" stroke-width="2.4" marker-end="url(#arrowViolet)"/>
+  <g filter="url(#pillShadow)">
+    <rect x="1162" y="566" width="96" height="22" rx="6" fill="#F5F3FF" stroke="#8B5CF6"/>
+    <text x="1210" y="581" font-size="11" font-weight="700" fill="#5B21B6" text-anchor="middle">Tool Dispatch</text>
+  </g>
+
+</svg>
